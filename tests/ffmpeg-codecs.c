@@ -47,6 +47,7 @@ int main(void) {
 
 #ifdef VERIFY_DECODERS
   const enum AVCodecID decoders[] = {AV_CODEC_ID_H264, AV_CODEC_ID_HEVC, AV_CODEC_ID_AV1};
+
   for (unsigned int i = 0; i < sizeof(decoders) / sizeof(decoders[0]); ++i) {
     if (open_decoder(avcodec_find_decoder(decoders[i]), avcodec_get_name(decoders[i]))) {
       return 1;
@@ -54,8 +55,7 @@ int main(void) {
   }
 #else
   // Encoder-only packages keep just the decoders used to check legacy encoder output.
-  if (open_decoder(avcodec_find_decoder(AV_CODEC_ID_MPEG2VIDEO), "MPEG-2") ||
-      open_decoder(avcodec_find_decoder(AV_CODEC_ID_H263P), "H.263+")) {
+  if (open_decoder(avcodec_find_decoder(AV_CODEC_ID_MPEG2VIDEO), "MPEG-2") || open_decoder(avcodec_find_decoder(AV_CODEC_ID_H263P), "H.263+")) {
     return 1;
   }
   if (avcodec_find_decoder(AV_CODEC_ID_H264)) {
