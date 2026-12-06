@@ -15,8 +15,9 @@
 
 ## Overview
 
-This is a common set of pre-compiled dependencies for [Sunshine](https://github.com/LizardByte/Sunshine),
-[Koko](https://github.com/LizardByte/Koko), [One](https://github.com/LizardByte/One), and other LizardByte projects.
+This is a common set of pre-compiled dependencies for [Sunshine](https://github.com/SunshineStream/Sunshine),
+[Sunshine-client](https://github.com/SunshineStream/Sunshine-client), [Koko](https://github.com/KokoStreamTV/Koko),
+and other LizardByte projects.
 
 - [FFmpeg](https://ffmpeg.org): static libraries with encoders, decoders, formats, filters, and protocols;
   `ffmpeg` and `ffprobe` executables; and Sunshine's `libcbs` helpers.
