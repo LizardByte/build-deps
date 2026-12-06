@@ -1,0 +1,19 @@
+Backport FFmpeg's Vulkan-Headers 1.4.370 compatibility fix.
+
+Vulkan-Headers removed the extension-name macro, but portability drivers
+still advertise the extension and need FFmpeg to enable it.
+
+Upstream: https://github.com/FFmpeg/FFmpeg/commit/8538c65284488a4d6fb16e1a2f1624269b98e7bc
+
+diff --git a/libavutil/hwcontext_vulkan.c b/libavutil/hwcontext_vulkan.c
+--- a/libavutil/hwcontext_vulkan.c
++++ b/libavutil/hwcontext_vulkan.c
+@@ -761,5 +761,7 @@
+ static const VulkanOptExtension optional_device_exts[] = {
+     /* Misc or required by other extensions */
+-    { VK_KHR_PORTABILITY_SUBSET_EXTENSION_NAME,               FF_VK_EXT_PORTABILITY_SUBSET     },
++    /* Disabled in the registry and dropped from the headers, but existing
++     * portability implementations still expose it and require it enabled */
++    { "VK_KHR_portability_subset",                            FF_VK_EXT_PORTABILITY_SUBSET     },
+     { VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME,                  FF_VK_EXT_PUSH_DESCRIPTOR        },
+     { VK_EXT_PHYSICAL_DEVICE_DRM_EXTENSION_NAME,              FF_VK_EXT_DEVICE_DRM             },
