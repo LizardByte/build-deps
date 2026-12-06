@@ -4,6 +4,7 @@ set -euo pipefail
 package_dir=$(cd "$1" && pwd)
 compiler=$2
 cross_compile=${3:-false}
+variant=${4:-ALL}
 test_dir=$(mktemp -d)
 trap 'rm -rf "$test_dir"' EXIT
 
@@ -13,17 +14,37 @@ export PKG_CONFIG_PATH="$test_dir/ffmpeg/lib/pkgconfig"
 export PKG_CONFIG_LIBDIR="$PKG_CONFIG_PATH"
 unset PKG_CONFIG_SYSROOT_DIR
 
-[[ -f "$test_dir/ffmpeg/lib/libcbs.a" ]]
+modules=(libavcodec libavutil libswscale opus)
+defines=()
+case "$variant" in
+    ALL) defines+=(-DVERIFY_ENCODERS -DVERIFY_DECODERS) ;;
+    ENCODE) defines+=(-DVERIFY_ENCODERS) ;;
+    DECODE) defines+=(-DVERIFY_DECODERS) ;;
+    *)
+        echo "Unknown FFmpeg variant: $variant" >&2
+        exit 1
+        ;;
+esac
+if [[ "$variant" != DECODE ]]; then
+    [[ -f "$test_dir/ffmpeg/lib/libcbs.a" ]]
+    modules+=(libcbs)
+fi
 
 # shellcheck disable=SC2046
-"$compiler" "$(dirname "$0")/ffmpeg-decoders.c" \
-    $(pkg-config --static --cflags --libs libcbs libavcodec libavutil libswscale opus) -o "$test_dir/codecs"
+"$compiler" "${defines[@]}" "$(dirname "$0")/ffmpeg-codecs.c" \
+    $(pkg-config --static --cflags --libs "${modules[@]}") -o "$test_dir/codecs"
 
 if [[ "$cross_compile" == true ]]; then
     # Cross targets can be linked on the runner but require their own OS to execute.
     exit 0
 fi
 "$test_dir/codecs"
+
+if [[ "$variant" != ALL ]]; then
+    # Only the full package includes the command-line tools.
+    [[ ! -e "$test_dir/ffmpeg/bin/ffmpeg" ]]
+    exit 0
+fi
 
 [[ -x "$test_dir/ffmpeg/bin/ffmpeg" ]]
 [[ -x "$test_dir/ffmpeg/bin/ffprobe" ]]

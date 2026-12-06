@@ -25,10 +25,17 @@ This is a common set of pre-compiled dependencies for [Sunshine](https://github.
 
 ## Usage
 
-Download the matching `<platform>-ffmpeg.tar.gz` archive from a
-[release](https://github.com/LizardByte/build-deps/releases), and extract its `ffmpeg` directory.
-The package contains `include`, `lib`, `lib/pkgconfig`, `bin`, and `share/licenses`. CI builds encoders,
-decoders, and tools together for each platform. Pin the release tag and archive SHA256 in reproducible builds.
+Download the matching archive from a [release](https://github.com/LizardByte/build-deps/releases), and extract
+its `ffmpeg` directory. CI builds three packages for each platform:
+
+| Archive                           | Contents                                                                          |
+|-----------------------------------|-----------------------------------------------------------------------------------|
+| `<platform>-ffmpeg.tar.gz`        | Encoders, decoders, and tools                                                     |
+| `<platform>-ffmpeg-encode.tar.gz` | Encoders, `libcbs`, and the MPEG-2 and H.263+ decoders used to check their output |
+| `<platform>-ffmpeg-decode.tar.gz` | Decoders, parsers, and hardware acceleration                                      |
+
+Each package contains `include`, `lib`, `lib/pkgconfig`, and `share/licenses`; the full package also contains `bin`.
+Pin the release tag and archive SHA256 in reproducible builds.
 
 For applications linking the static libraries, point `PKG_CONFIG_PATH` at the extracted `lib/pkgconfig`
 directory and use `pkg-config --static` to obtain the complete link dependencies. The pkg-config files are
@@ -234,7 +241,10 @@ pacman -S \
 ### Configure
 
 Encoders, decoders, and tools are built together by default. Set `BUILD_FFMPEG_ENCODERS`,
-`BUILD_FFMPEG_DECODERS`, or `BUILD_FFMPEG_TOOLS` to `OFF` for a smaller custom build.
+`BUILD_FFMPEG_DECODERS`, or `BUILD_FFMPEG_TOOLS` to `OFF` for a smaller custom build. The encode package uses
+`-DBUILD_FFMPEG_DECODERS=OFF -DBUILD_FFMPEG_TOOLS=OFF`, and the decode package uses
+`-DBUILD_FFMPEG_ENCODERS=OFF -DBUILD_FFMPEG_TOOLS=OFF`. Building encoders without decoders still includes
+the MPEG-2 and H.263+ decoders.
 FFmpeg's built-in software decoders use `BUILD_FFMPEG_DECODERS`; they do not need x264, x265, or SVT-AV1.
 The dependency switches have the following roles, subject to platform support:
 
