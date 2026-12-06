@@ -44,10 +44,6 @@ if(BUILD_FFMPEG_ENCODERS)
             --enable-gpl
             --enable-encoders
             --enable-encoder=mpeg2video,h263p)
-    if(NOT BUILD_FFMPEG_DECODERS)
-        # Sunshine's tests decode its MPEG-2 and H.263+ output, so encoder-only packages keep these decoders.
-        list(APPEND FFMPEG_EXTRA_CONFIGURE --enable-decoder=mpeg2video,h263p)
-    endif()
 endif()
 
 if(BUILD_FFMPEG_DECODERS)

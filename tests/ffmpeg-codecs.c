@@ -46,7 +46,7 @@ int main(void) {
 #endif
 
 #ifdef VERIFY_DECODERS
-  const enum AVCodecID decoders[] = {AV_CODEC_ID_H264, AV_CODEC_ID_HEVC, AV_CODEC_ID_AV1};
+  const enum AVCodecID decoders[] = {AV_CODEC_ID_H264, AV_CODEC_ID_HEVC, AV_CODEC_ID_AV1, AV_CODEC_ID_MPEG2VIDEO, AV_CODEC_ID_H263P};
 
   for (unsigned int i = 0; i < sizeof(decoders) / sizeof(decoders[0]); ++i) {
     if (open_decoder(avcodec_find_decoder(decoders[i]), avcodec_get_name(decoders[i]))) {
@@ -54,13 +54,13 @@ int main(void) {
     }
   }
 #else
-  // Encoder-only packages keep just the decoders used to check legacy encoder output.
-  if (open_decoder(avcodec_find_decoder(AV_CODEC_ID_MPEG2VIDEO), "MPEG-2") || open_decoder(avcodec_find_decoder(AV_CODEC_ID_H263P), "H.263+")) {
-    return 1;
-  }
-  if (avcodec_find_decoder(AV_CODEC_ID_H264)) {
-    fprintf(stderr, "Encoder-only package contains an H.264 decoder\n");
-    return 1;
+  void *iterator = NULL;
+  const AVCodec *codec;
+  while ((codec = av_codec_iterate(&iterator))) {
+    if (av_codec_is_decoder(codec)) {
+      fprintf(stderr, "Encoder-only package contains the %s decoder\n", codec->name);
+      return 1;
+    }
   }
 #endif
 

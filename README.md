@@ -243,8 +243,7 @@ pacman -S \
 Encoders, decoders, and tools are built together by default. Set `BUILD_FFMPEG_ENCODERS`,
 `BUILD_FFMPEG_DECODERS`, or `BUILD_FFMPEG_TOOLS` to `OFF` for a smaller custom build. The encode package uses
 `-DBUILD_FFMPEG_DECODERS=OFF -DBUILD_FFMPEG_TOOLS=OFF`, and the decode package uses
-`-DBUILD_FFMPEG_ENCODERS=OFF -DBUILD_FFMPEG_TOOLS=OFF`. Building encoders without decoders still includes
-the MPEG-2 and H.263+ decoders.
+`-DBUILD_FFMPEG_ENCODERS=OFF -DBUILD_FFMPEG_TOOLS=OFF`.
 FFmpeg's built-in software decoders use `BUILD_FFMPEG_DECODERS`; they do not need x264, x265, or SVT-AV1.
 The dependency switches have the following roles, subject to platform support:
 
