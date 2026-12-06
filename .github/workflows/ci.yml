@@ -663,6 +663,10 @@ jobs:
                 ;;
             esac
             tar -czf "../../${{ matrix.name }}-ffmpeg${suffix}.tar.gz" ffmpeg
+            if [[ "${{ matrix.variant }}" == "ALL" ]]; then
+              # The tools come from the full build, since they need its encoders, decoders, formats, and filters.
+              tar -czf "../../${{ matrix.name }}-ffmpeg-tools.tar.gz" ffmpeg/bin ffmpeg/share/licenses
+            fi
           fi
 
       - name: Upload Artifacts

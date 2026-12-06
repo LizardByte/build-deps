@@ -26,15 +26,18 @@ This is a common set of pre-compiled dependencies for [Sunshine](https://github.
 ## Usage
 
 Download the matching archive from a [release](https://github.com/LizardByte/build-deps/releases), and extract
-its `ffmpeg` directory. CI builds three packages for each platform:
+its `ffmpeg` directory. CI builds three FFmpeg packages for each platform and also publishes the full package's
+tools on their own:
 
-| Archive                           | Contents                                                                          |
-|-----------------------------------|-----------------------------------------------------------------------------------|
-| `<platform>-ffmpeg.tar.gz`        | Encoders, decoders, and tools                                                     |
-| `<platform>-ffmpeg-encode.tar.gz` | Encoders, `libcbs`, and the MPEG-2 and H.263+ decoders used to check their output |
-| `<platform>-ffmpeg-decode.tar.gz` | Decoders, parsers, and hardware acceleration                                      |
+| Archive                           | Contents                                     |
+|-----------------------------------|----------------------------------------------|
+| `<platform>-ffmpeg.tar.gz`        | Encoders, decoders, and tools                |
+| `<platform>-ffmpeg-encode.tar.gz` | Encoders and `libcbs`, without any decoders  |
+| `<platform>-ffmpeg-decode.tar.gz` | Decoders, parsers, and hardware acceleration |
+| `<platform>-ffmpeg-tools.tar.gz`  | `ffmpeg` and `ffprobe` from the full package |
 
-Each package contains `include`, `lib`, `lib/pkgconfig`, and `share/licenses`; the full package also contains `bin`.
+The library packages contain `include`, `lib`, `lib/pkgconfig`, and `share/licenses`; the full package also contains
+`bin`. The tools archive contains only `bin` and `share/licenses`.
 Pin the release tag and archive SHA256 in reproducible builds.
 
 For applications linking the static libraries, point `PKG_CONFIG_PATH` at the extracted `lib/pkgconfig`
