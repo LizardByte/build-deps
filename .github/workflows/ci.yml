@@ -561,6 +561,10 @@ jobs:
             ALL) variant_options="" ;;
             ENCODE) variant_options="-DBUILD_FFMPEG_DECODERS=OFF -DBUILD_FFMPEG_TOOLS=OFF" ;;
             DECODE) variant_options="-DBUILD_FFMPEG_ENCODERS=OFF -DBUILD_FFMPEG_TOOLS=OFF" ;;
+            *)
+              echo "Unknown FFmpeg variant: ${{ matrix.variant }}"
+              exit 1
+              ;;
           esac
 
           if [ "${{ startsWith(matrix.shell, 'freebsd') }}" = true ]; then
@@ -653,6 +657,10 @@ jobs:
               ALL) suffix="" ;;
               ENCODE) suffix="-encode" ;;
               DECODE) suffix="-decode" ;;
+              *)
+                echo "Unknown FFmpeg variant: ${{ matrix.variant }}"
+                exit 1
+                ;;
             esac
             tar -czf "../../${{ matrix.name }}-ffmpeg${suffix}.tar.gz" ffmpeg
           fi
