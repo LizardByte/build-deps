@@ -39,6 +39,7 @@ tools on their own:
 
 The library packages contain `include`, `lib`, `lib/pkgconfig`, and `share/licenses`; the full package also contains
 `bin`. The tools archive contains only `bin` and `share/licenses`.
+The decoder package includes `libswresample` for audio conversion and FFmpeg's native Opus decoder.
 Pin the release tag and archive SHA256 in reproducible builds.
 
 For applications linking the static libraries, point `PKG_CONFIG_PATH` at the extracted `lib/pkgconfig`
