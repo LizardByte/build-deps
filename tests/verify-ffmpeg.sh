@@ -25,14 +25,18 @@ case "$variant" in
         exit 1
         ;;
 esac
+if [[ "$variant" != ENCODE ]]; then
+    modules+=(libswresample)
+fi
 if [[ "$variant" != DECODE ]]; then
     [[ -f "$test_dir/ffmpeg/lib/libcbs.a" ]]
     modules+=(libcbs)
 fi
 
-# shellcheck disable=SC2046
+flags=$(pkg-config --static --cflags --libs "${modules[@]}")
+# shellcheck disable=SC2086
 "$compiler" "${defines[@]}" "$(dirname "$0")/ffmpeg-codecs.c" \
-    $(pkg-config --static --cflags --libs "${modules[@]}") -o "$test_dir/codecs"
+    $flags -o "$test_dir/codecs"
 
 if [[ "$cross_compile" == true ]]; then
     # Cross targets can be linked on the runner but require their own OS to execute.

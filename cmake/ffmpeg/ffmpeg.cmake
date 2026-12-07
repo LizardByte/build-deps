@@ -59,11 +59,15 @@ if(BUILD_FFMPEG_OPUS)
     list(APPEND FFMPEG_EXTRA_CONFIGURE --enable-libopus)
 endif()
 
+# FFmpeg's native Opus decoder and the command-line tools require libswresample.
+if(BUILD_FFMPEG_DECODERS OR BUILD_FFMPEG_TOOLS)
+    list(APPEND FFMPEG_EXTRA_CONFIGURE --enable-swresample)
+endif()
+
 if(BUILD_FFMPEG_TOOLS)
     list(APPEND FFMPEG_EXTRA_CONFIGURE
             --enable-avformat
             --enable-avfilter
-            --enable-swresample
             --enable-ffmpeg
             --enable-ffprobe
             --enable-demuxers

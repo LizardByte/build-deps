@@ -53,6 +53,9 @@ int main(void) {
       return 1;
     }
   }
+  if (open_decoder(avcodec_find_decoder_by_name("opus"), "native Opus")) {
+    return 1;
+  }
 #else
   void *iterator = NULL;
   const AVCodec *codec;
