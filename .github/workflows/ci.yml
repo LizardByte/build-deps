@@ -65,7 +65,6 @@ jobs:
           - Alpine-aarch64
           - Alpine-x86_64
           - Darwin-arm64
-          - Darwin-x86_64
           - FreeBSD-amd64
           - Linux-aarch64
           - Linux-ppc64le
@@ -93,12 +92,6 @@ jobs:
             generator: "Unix Makefiles"
             shell: bash
             target: arm64-apple-macosx
-          - name: Darwin-x86_64
-            os: macos-15-intel
-            arch: x86_64
-            generator: "Unix Makefiles"
-            shell: bash
-            target: x86_64-apple-macosx
           - name: FreeBSD-amd64
             os: ubuntu-latest
             arch: x86_64
