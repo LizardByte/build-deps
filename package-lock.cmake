@@ -140,7 +140,7 @@ CPMDeclarePackage(svt_av1
 
 # Vulkan Loader
 # renovate: datasource=github-tags depName=KhronosGroup/Vulkan-Loader
-set(VULKAN_TAG v1.4.370)
+set(VULKAN_TAG v1.4.371)
 CPMDeclarePackage(vulkan_loader
         NAME vulkan_loader
         GIT_REPOSITORY https://github.com/KhronosGroup/Vulkan-Loader.git
