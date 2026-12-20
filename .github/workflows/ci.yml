@@ -382,6 +382,7 @@ jobs:
           brew install ${dependencies[@]}
 
       - name: Setup msys2 Windows
+        id: msys2
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e  # v2.35.0
         with:
@@ -446,12 +447,6 @@ jobs:
           else
             pacman -Syu --noconfirm "${dependencies[@]}"
           fi
-
-      - name: Debug msys2.CMD
-        if: runner.os == 'Windows'
-        run: |
-          echo "MSYS2_ROOT=${{ runner.temp }}/msys64" >> "${GITHUB_ENV}"
-          cat "${{ runner.temp }}/setup-msys2/msys2.CMD"
 
       - name: Get Processor Count
         id: processor_count
@@ -544,6 +539,8 @@ jobs:
           copyback: false
 
       - name: Configure
+        env:
+          MSYS2_ROOT: ${{ steps.msys2.outputs.msys2-location }}
         run: |
           set -e
           cd "$GITHUB_WORKSPACE"
