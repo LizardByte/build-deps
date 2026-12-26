@@ -28,7 +28,7 @@ CPMDeclarePackage(amf
 
 # dav1d
 # renovate: datasource=github-tags depName=videolan/dav1d
-set(DAV1D_VERSION 1.5.5)
+set(DAV1D_VERSION 1.6.0)
 CPMDeclarePackage(dav1d
         NAME dav1d
         VERSION ${DAV1D_VERSION}
