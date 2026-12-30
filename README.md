@@ -214,11 +214,11 @@ pacman -S \
     mingw-w64-ucrt-x86_64-binutils \
     mingw-w64-ucrt-x86_64-cmake \
     mingw-w64-ucrt-x86_64-gcc \
+    mingw-w64-ucrt-x86_64-libvpl \
     mingw-w64-ucrt-x86_64-make \
     mingw-w64-ucrt-x86_64-meson \
     mingw-w64-ucrt-x86_64-nasm \
-    mingw-w64-ucrt-x86_64-ninja \
-    mingw-w64-ucrt-x86_64-onevpl
+    mingw-w64-ucrt-x86_64-ninja
 ```
 
 ##### aarch64 / arm64
@@ -236,11 +236,11 @@ pacman -S \
     mingw-w64-clang-aarch64-binutils \
     mingw-w64-clang-aarch64-cmake \
     mingw-w64-clang-aarch64-gcc \
+    mingw-w64-clang-aarch64-libvpl \
     mingw-w64-clang-aarch64-make \
     mingw-w64-clang-aarch64-meson \
     mingw-w64-clang-aarch64-nasm \
-    mingw-w64-clang-aarch64-ninja \
-    mingw-w64-clang-aarch64-onevpl
+    mingw-w64-clang-aarch64-ninja
 ```
 
 ### Configure

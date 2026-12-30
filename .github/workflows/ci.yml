@@ -411,11 +411,11 @@ jobs:
             "mingw-w64-${TOOLCHAIN}-binutils"
             "mingw-w64-${TOOLCHAIN}-cmake"
             "mingw-w64-${TOOLCHAIN}-gcc"
+            "mingw-w64-${TOOLCHAIN}-libvpl"
             "mingw-w64-${TOOLCHAIN}-make"
             "mingw-w64-${TOOLCHAIN}-meson"
             "mingw-w64-${TOOLCHAIN}-nasm"
             "mingw-w64-${TOOLCHAIN}-ninja"
-            "mingw-w64-${TOOLCHAIN}-onevpl"
           )
 
           # do not modify below this line
